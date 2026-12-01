@@ -599,6 +599,7 @@
   .cg-in { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--green-soft); color:var(--green); white-space:nowrap; }
   .cg-m-good { color:var(--green); font-weight:800; }
   .cg-m-warn { color:var(--orange); font-weight:800; }
+  .cg-table .cg-sub.cg-warn { color:var(--orange); font-weight:700; cursor:help; }
   .cg-m-bad  { color:var(--red); font-weight:800; }
   .manage-table.cg-table input.cg-check { width:14px; height:14px; min-height:0; padding:0; }
   .manage-table.cg-table .qty-input { width:44px; height:30px; min-height:0; border:0; border-radius:0; padding:0; text-align:center; font-weight:800; box-shadow:none; }
@@ -1866,7 +1867,7 @@
   <div class="catalog-section" id="catalogSection" role="tabpanel" aria-labelledby="tabCatalog">
     <div class="cg-lock" id="catalogLock">
       <h3>🔒 마진 대시보드 품목</h3>
-      <p>MD 마진 대시보드(Redash #7233)의 품목·공급가 목록입니다(VAT 포함).<br>공급가가 들어 있어 비밀번호를 받은 사람만 열 수 있습니다.</p>
+      <p>MD 마진 대시보드 품목의 툴즈 판매가·공급가 목록입니다(VAT 포함).<br>공급가가 들어 있어 비밀번호를 받은 사람만 열 수 있습니다.</p>
       <form onsubmit="unlockCatalog(event)">
         <input type="password" id="catalogPw" placeholder="비밀번호" autocomplete="current-password" aria-label="품목 목록 비밀번호">
         <button type="submit" class="manage-btn import" id="catalogUnlockBtn">열기</button>
@@ -1905,8 +1906,8 @@
               <th style="width:4%;text-align:center">선택</th>
               <th>품목명</th>
               <th>공급처</th>
-              <th class="num">1대 판매가<span class="cg-sub">VAT 포함</span></th>
-              <th class="num">1대 공급가<span class="cg-sub">VAT 포함</span></th>
+              <th class="num">판매가<span class="cg-sub">툴즈 · VAT 포함</span></th>
+              <th class="num">공급가<span class="cg-sub">툴즈 · VAT 포함</span></th>
               <th class="num">마진율</th>
               <th class="num">판매수량</th>
               <th class="num">최근 주문</th>
@@ -1917,7 +1918,8 @@
         </table>
       </div>
       <div class="manage-note">
-        💡 1대 단가는 <b>최근 주문일 기준</b>이고, 대시보드 금액(VAT 제외)을 <b>VAT 포함(×1.1)</b>으로 바꿨습니다. 작은 글씨는 전체 기간 평균입니다.<br>
+        💡 판매가·공급가는 <b>툴즈 상품 리스트의 현재 값(VAT 포함)</b>입니다. 판매가 = 그 품목 단품 옵션가, 공급가 = 공급처 품목 공급단가. 판매수량·최근 주문은 마진 대시보드(#7233) 기준입니다.<br>
+        ⚠️ 툴즈에 단품 판매가가 없는 품목(상품 미연결·패키지로만 판매)은 <b>최근 주문가</b>를 넣고 금액 아래에 따로 표시했습니다.<br>
         💳 <b>계산기에 담기</b>를 누르면 품목 리스트에 추가되고(이미 있으면 공급가·판매가 갱신) 리스 적용 탭에서 바로 선택됩니다.<br>
         🗂️ 카테고리는 품목명으로 자동 분류되며 <b>품목 관리</b> 탭에서 바꿀 수 있습니다.
       </div>
@@ -3578,9 +3580,17 @@ function initCatalogFilters() {
   const sups = [...new Set(CATALOG.items.map(it => it.sup))].sort((a, b) => a.localeCompare(b, 'ko'));
   document.getElementById('catalogSup').innerHTML =
     '<option value="">전체 공급처</option>' + sups.map(s => `<option>${_escHtml(s)}</option>`).join('');
-  const at = CATALOG.retrieved_at ? new Date(CATALOG.retrieved_at).toLocaleDateString('ko-KR', { timeZone:'Asia/Seoul' }) : '—';
-  document.getElementById('catalogMeta').textContent =
-    `데이터: Redash #7233 (MD 스쿼드 매출 내역) · ${at} 기준 · 판매가·공급가 모두 VAT 포함 · 1대 단가 = 최근 주문일 기준`;
+  const day = s => s ? new Date(s).toLocaleDateString('ko-KR', { timeZone:'Asia/Seoul' }) : '—';
+  document.getElementById('catalogMeta').textContent = CATALOG.prices_at
+    ? `판매가·공급가: 툴즈 상품 리스트 ${day(CATALOG.prices_at)} 기준 (VAT 포함) · 품목·판매수량: Redash #7233 ${day(CATALOG.retrieved_at)} 기준`
+    : `데이터: Redash #7233 (MD 스쿼드 매출 내역) · ${day(CATALOG.retrieved_at)} 기준 · 판매가·공급가 모두 VAT 포함 · 1대 단가 = 최근 주문일 기준`;
+}
+// 툴즈 판매가가 아닌 금액(최근 주문가 등)·확인이 필요한 금액은 금액 아래에 작게 표시
+function catalogSrcTag(src, note, plain) {
+  const warn = src && !src.startsWith('툴즈');
+  const txt  = !src || src === '툴즈 판매가' || src === '툴즈 공급가' ? '' : src.replace(/^툴즈 판매가\((.+)\)$/, '$1');
+  if (!txt && !note) return '';
+  return `<span class="cg-sub${warn || note ? ' cg-warn' : ''}"${note ? ` title="${_escHtml(note)}"` : ''}>${_escHtml(txt || '확인 필요')}${note && txt ? ' ⚠️' : ''}</span>`;
 }
 function catalogMargin(it) { return it.cost > 0 && it.price > 0 ? (it.price - it.cost) / it.price : null; }
 function catalogMarginCls(m) { return m == null ? '' : m >= 0.30 ? 'cg-m-good' : m >= 0.10 ? 'cg-m-warn' : 'cg-m-bad'; }
@@ -3610,8 +3620,8 @@ function renderCatalog() {
       <td class="check-cell"><input type="checkbox" class="cg-check"${sel ? ' checked' : ''} aria-label="${nm} 선택"></td>
       <td class="cg-name-cell"><span class="cg-name">${nm}</span>${inCalc.has(it.id) ? '<span class="cg-in">계산기에 있음</span>' : ''}<span class="cg-sub">${_escHtml(it.cat)}</span></td>
       <td style="white-space:nowrap">${_escHtml(it.sup)}<span class="cg-type ${typeCls}">${_escHtml(it.type)}</span></td>
-      <td class="num">${fmt(it.price)}<span class="cg-sub">평균 ${fmt(it.avgPrice)}</span></td>
-      <td class="num">${it.cost > 0 ? `${fmt(it.cost)}<span class="cg-sub">평균 ${fmt(it.avgCost)}</span>` : '<span class="cg-sub">공급가 없음</span>'}</td>
+      <td class="num">${fmt(it.price)}${catalogSrcTag(it.priceSrc, it.note)}</td>
+      <td class="num">${it.cost > 0 ? `${fmt(it.cost)}${catalogSrcTag(it.costSrc, '')}` : '<span class="cg-sub">공급가 없음</span>'}</td>
       <td class="num ${catalogMarginCls(m)}">${m == null ? '—' : (m * 100).toFixed(1) + '%'}</td>
       <td class="num">${it.qty.toLocaleString('ko-KR')}</td>
       <td class="num">${it.last}</td>
@@ -3733,7 +3743,7 @@ function updatePickerInfo() {
   const it = CATALOG && CATALOG.items.find(x => x.id === id);
   const m  = it ? catalogMargin(it) : null;
   document.getElementById('cgpInfo').textContent = it
-    ? `1대 판매가 ${fmt(it.price)} · 공급가 ${it.cost > 0 ? fmt(it.cost) : '없음'} · 마진 ${m == null ? '—' : (m * 100).toFixed(1) + '%'} · 최근 주문 ${it.last} (VAT 포함)`
+    ? `판매가 ${fmt(it.price)}${it.priceSrc && !it.priceSrc.startsWith('툴즈') ? `(${it.priceSrc})` : ''} · 공급가 ${it.cost > 0 ? fmt(it.cost) : '없음'} · 마진 ${m == null ? '—' : (m * 100).toFixed(1) + '%'} · 툴즈 기준·VAT 포함 · 최근 주문 ${it.last}`
     : '공급처를 고르면 품목 목록이 좁혀집니다. 담은 품목은 아래 ⭐ 선택한 품목에 바로 추가됩니다.';
 }
 function setPickerQty(n) {
