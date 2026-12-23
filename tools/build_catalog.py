@@ -3,6 +3,11 @@
 사용:
     python tools/build_catalog.py                    # MD-Workspace의 최신 md_items.json으로 생성
     python tools/build_catalog.py --input 파일.json   # 다른 md_items.json으로 생성
+    python tools/build_catalog.py --publish          # 생성 후 GitHub main에 커밋, 푸시 (품목이 바뀐 날만)
+
+- 매일 09:05 md_items_sync.py가 끝나면 --publish와 같은 publish()를 불러 GitHub 페이지도 갱신한다(2026-12-23 사용자 요청).
+  품목, 공급가, 정가가 GitHub에 올라가 있는 목록과 같으면 커밋하지 않는다. catalog.enc.json 한 파일만 커밋한다.
+  main이 아니거나, 직접 만든 커밋이 아직 안 올라가 있거나, 받아오기가 안 되면 건너뛰고 이유를 남긴다.
 
 - 품목 목록은 MD-Workspace/scripts/md_items_sync.py가 매일 09:05 만든다(작업 스케줄러 'MD-Dashboard-Items-Sync').
   범위: 툴즈 공급처 품목 중 스쿼드 MD, 사용 중, 단종 아님, 회계 분류 의료기기, 의료소모품, 커머스(기타상품), 미지정.
@@ -20,8 +25,10 @@ import collections
 import json
 import os
 import secrets
+import subprocess
 import sys
 
+from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
@@ -49,6 +56,19 @@ def encrypt(payload, passwords):
             'iv': b64(iv), 'ct': b64(ct)}
 
 
+def decrypt(enc, password):
+    """encrypt()로 만든 파일을 비밀번호 하나로 연다. 맞는 키가 없으면 ValueError."""
+    d64 = base64.b64decode
+    kek = AESGCM(_kek(password, d64(enc['salt'])))
+    for k in enc.get('keys', []):
+        try:
+            dk = kek.decrypt(d64(k['iv']), d64(k['wk']), None)
+        except InvalidTag:
+            continue
+        return json.loads(AESGCM(dk).decrypt(d64(enc['iv']), d64(enc['ct']), None))
+    raise ValueError('비밀번호로 열리지 않음')
+
+
 def read_passwords():
     pw_path = os.path.join(ROOT, '.catalog-password')
     if not os.path.exists(pw_path):
@@ -71,18 +91,96 @@ def read_passwords():
     return pws, [n for n, _ in viewers]
 
 
+def load_items(path):
+    data = json.load(open(path, encoding='utf-8'))
+    cols, items = data.get('cols'), data.get('items')
+    if not isinstance(cols, list) or not isinstance(items, list) or len(items) < 100:
+        raise ValueError(f'md_items.json 형식이 맞지 않거나 품목이 너무 적습니다 ({path})')
+    return data
+
+
+def build(data, out, passwords):
+    """암호화해서 쓰고, 다시 열어서 원본과 같은지 확인한다."""
+    enc = encrypt(data, passwords)
+    if decrypt(enc, passwords[0]) != data:
+        raise RuntimeError('암호화 확인 실패')
+    with open(out, 'w', encoding='utf-8') as f:
+        json.dump(enc, f)
+
+
+def _git(*args):
+    r = subprocess.run(['git', '-C', ROOT, *args], capture_output=True, text=True, encoding='utf-8', errors='replace',
+                       env={**os.environ, 'GIT_TERMINAL_PROMPT': '0', 'GCM_INTERACTIVE': 'never'},
+                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), timeout=180)
+    if r.returncode:
+        raise RuntimeError(f'git {args[0]} 실패: {(r.stderr or r.stdout).strip()[:300]}')
+    return r.stdout.strip()
+
+
+def _diff(old, new):
+    """id 기준 추가, 삭제, 공급가 또는 정가 변경 수."""
+    def m(d):
+        ix = {c: i for i, c in enumerate(d['cols'])}
+        return {r[ix['id']]: (r[ix['cost']], r[ix['price']]) for r in d['items']}
+    a, b = m(old), m(new)
+    return (len(b.keys() - a.keys()), len(a.keys() - b.keys()),
+            sum(1 for k in a.keys() & b.keys() if a[k] != b[k]))
+
+
+def publish(src=MD_ITEMS, remote='origin', branch='main'):
+    """md_items.json이 GitHub의 목록과 다르면 catalog.enc.json을 다시 만들어 커밋, 푸시한다. 결과 한 줄을 돌려준다."""
+    rel = 'catalog.enc.json'
+    data = load_items(src)
+    passwords, _ = read_passwords()
+    if _git('rev-parse', '--abbrev-ref', 'HEAD') != branch:
+        raise RuntimeError(f'{branch} 브랜치가 아니라서 건너뜀')
+    _git('fetch', '-q', remote, branch)
+    up = f'{remote}/{branch}'
+    ahead = _git('diff', '--name-only', f'{up}...HEAD').split()
+    if any(f != rel for f in ahead):
+        raise RuntimeError('직접 만든 커밋이 아직 안 올라가 있어서 건너뜀: ' + ', '.join(ahead[:5]))
+    if _git('rev-list', '--count', f'HEAD..{up}') != '0':
+        _git('merge', '-q', '--ff-only', up)
+    try:
+        old = decrypt(json.loads(_git('show', f'HEAD:{rel}')), passwords[0])
+    except Exception:  # noqa: BLE001  (처음이거나 비밀번호가 바뀐 경우)
+        old = None
+    n = len(data['items'])
+    if old is not None and old.get('cols') == data['cols'] and old.get('items') == data['items']:
+        if ahead:
+            _git('push', '-q', remote, f'HEAD:{branch}')
+            return f'변경 없음, 남아 있던 커밋만 올림 ({n:,}개)'
+        return f'변경 없음 ({n:,}개, {str(old.get("builtAt", ""))[:16].replace("T", " ")} 목록 그대로)'
+    added, removed, changed = _diff(old, data) if old else (n, 0, 0)
+    build(data, os.path.join(ROOT, rel), passwords)
+    when = (data.get('builtAt') or '')[:16].replace('T', ' ')
+    note = f'추가 {added}, 삭제 {removed}, 가격 변경 {changed}'
+    _git('add', rel)
+    _git('commit', '-q', '-m', f'chore: 툴즈 MD 품목 목록 자동 갱신 ({n:,}개, {when} 기준)', '-m', note, '--', rel)
+    _git('push', '-q', remote, f'HEAD:{branch}')
+    return f'올림 {_git("rev-parse", "--short", "HEAD")} ({n:,}개, {note})'
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--input', default=MD_ITEMS, help='md_items.json 경로 (기본: MD-Workspace 견적계산기 work 폴더)')
     ap.add_argument('--out', default=os.path.join(ROOT, 'catalog.enc.json'))
+    ap.add_argument('--publish', action='store_true', help='GitHub main에 커밋, 푸시 (목록이 바뀐 경우만)')
     args = ap.parse_args()
 
+    if args.publish:
+        try:
+            print(publish(args.input))
+        except Exception as e:  # noqa: BLE001
+            sys.exit(f'GitHub 갱신 실패: {e}')
+        return
     passwords, viewer_names = read_passwords()
-    data = json.load(open(args.input, encoding='utf-8'))
-    cols, items = data.get('cols'), data.get('items')
-    if not isinstance(cols, list) or not isinstance(items, list) or len(items) < 100:
-        sys.exit(f'md_items.json 형식이 맞지 않거나 품목이 너무 적습니다 ({args.input})')
-    json.dump(encrypt(data, passwords), open(args.out, 'w', encoding='utf-8'))
+    try:
+        data = load_items(args.input)
+    except ValueError as e:
+        sys.exit(str(e))
+    build(data, args.out, passwords)
+    cols, items = data['cols'], data['items']
     ix = {c: i for i, c in enumerate(cols)}
     srcs = collections.Counter(r[ix['src']] or '없음' for r in items)
     print(f'{len(items)}개 품목 ({data.get("builtAt")} 툴즈 기준) -> {args.out} (열람: 본인'
