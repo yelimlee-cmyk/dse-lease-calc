@@ -146,7 +146,8 @@ def publish(src=MD_ITEMS, remote='origin', branch='main'):
     except Exception:  # noqa: BLE001  (처음이거나 비밀번호가 바뀐 경우)
         old = None
     n = len(data['items'])
-    if old is not None and old.get('cols') == data['cols'] and old.get('items') == data['items']:
+    same = lambda a, b: sorted(map(json.dumps, a)) == sorted(map(json.dumps, b))   # 줄 순서만 다른 것은 같은 목록
+    if old is not None and old.get('cols') == data['cols'] and same(old.get('items') or [], data['items']):
         if ahead:
             _git('push', '-q', remote, f'HEAD:{branch}')
             return f'변경 없음, 남아 있던 커밋만 올림 ({n:,}개)'
