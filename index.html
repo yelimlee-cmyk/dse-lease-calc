@@ -570,55 +570,47 @@
     margin-right:8px; accent-color:#6d28d9;
   }
 
-  /* CATALOG TAB (마진 대시보드 품목 선택) */
-  .catalog-section { display:none; }
-  .catalog-section.visible { display:block; }
-  .cg-lock { max-width:440px; margin:40px auto; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:28px; box-shadow:var(--shadow); text-align:center; }
-  .cg-lock h3 { font-size:16px; margin:0 0 8px; color:var(--text); }
-  .cg-lock p { font-size:12.5px; color:var(--text-3); margin:0 0 16px; line-height:1.6; }
-  .cg-lock form { display:flex; gap:8px; }
-  .cg-lock input { flex:1; min-width:0; min-height:40px; border:1px solid var(--border-2); border-radius:10px; padding:0 12px; font-size:14px; font-family:inherit; outline:none; }
-  .cg-lock input:focus { border-color:#0369a1; box-shadow:0 0 0 3px rgba(3,105,161,.15); }
-  .cg-lock .cg-err { color:var(--red); font-size:12px; margin-top:10px; min-height:16px; }
-  .cg-filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
-  .cg-filters select { min-height:38px; border:1px solid var(--border-2); border-radius:8px; padding:0 8px; font-family:inherit; font-size:12.5px; font-weight:600; background:var(--surface); color:var(--text); }
-  .cg-meta { font-size:11.5px; color:var(--text-3); margin:-4px 0 10px; }
-  .cg-table { min-width:960px; }
-  .cg-table td { font-size:12.5px; vertical-align:middle; text-align:left; white-space:normal; }
-  .cg-table td.cg-name-cell { min-width:240px; }
-  .cg-table th.num, .cg-table td.num { text-align:right; white-space:nowrap; }
-  .cg-table td.check-cell { text-align:center; }
-  .cg-table tbody tr { cursor:pointer; }
-  .cg-table tbody tr:hover td { background:var(--surface-2); }
-  .cg-table tbody tr.sel td { background:#f0f9ff; }
-  .cg-table .cg-name { font-weight:700; color:var(--text); }
-  .cg-table .cg-sub { display:block; font-size:10.5px; color:var(--text-3); font-weight:500; margin-top:2px; }
-  .cg-type { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--surface-2); color:var(--text-3); white-space:nowrap; }
-  .cg-type.skin  { background:var(--pink-soft); color:var(--pink); }
-  .cg-type.total { background:var(--blue-soft); color:var(--blue); }
-  .cg-in { display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:var(--green-soft); color:var(--green); white-space:nowrap; }
-  .cg-m-good { color:var(--green); font-weight:800; }
-  .cg-m-warn { color:var(--orange); font-weight:800; }
-  .cg-table .cg-sub.cg-warn { color:var(--orange); font-weight:700; cursor:help; }
-  .cg-m-bad  { color:var(--red); font-weight:800; }
-  .manage-table.cg-table input.cg-check { width:14px; height:14px; min-height:0; padding:0; }
-  .manage-table.cg-table .qty-input { width:44px; height:30px; min-height:0; border:0; border-radius:0; padding:0; text-align:center; font-weight:800; box-shadow:none; }
-  #catalogBar { position:sticky; top:52px; z-index:15; }
-
-  /* 마진 대시보드 품목 바로 담기 (리스·할인 화면 드롭다운) */
-  .cg-picker { display:flex; align-items:center; gap:8px 10px; flex-wrap:wrap; margin-bottom:12px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:10px 14px; }
-  .cg-picker .cgp-label { font-size:12px; font-weight:800; color:#0369a1; white-space:nowrap; }
-  .cg-picker .cgp-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; flex:1; min-width:0; }
-  .cg-picker select, .cg-picker input[type=password] { min-height:38px; border:1px solid var(--border-2); border-radius:8px; padding:0 10px; font-family:inherit; font-size:12.5px; font-weight:600; background:var(--surface); color:var(--text); min-width:0; outline:none; }
-  .cg-picker select:focus, .cg-picker input[type=password]:focus { border-color:#0369a1; box-shadow:0 0 0 3px rgba(3,105,161,.15); }
-  .cg-picker #cgpSup  { flex:0 1 200px; }
-  .cg-picker #cgpItem { flex:1 1 340px; }
-  .cg-picker input[type=password] { flex:1 1 240px; }
-  .cg-picker .manage-btn { min-height:38px; padding:8px 14px; }
-  .cg-picker .cgp-err  { color:var(--red); font-size:12px; font-weight:700; }
-  .cg-picker .cgp-info { font-size:11px; color:var(--text-3); flex-basis:100%; }
-  @media (max-width:640px) {
-    .cg-picker .cgp-label, .cg-picker #cgpSup, .cg-picker #cgpItem { flex-basis:100%; }
+  /* 툴즈 MD 품목 목록 (리스, 할인 화면 위. 비밀번호로 잠근 catalog.enc.json) */
+  .cg-picker { margin-bottom:12px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:12px; padding:12px 14px 10px; }
+  .cg-picker .cgp-label { font-size:13px; font-weight:800; color:#0369a1; white-space:nowrap; }
+  .tl-head { display:flex; align-items:baseline; gap:6px 12px; flex-wrap:wrap; margin-bottom:8px; }
+  .tl-meta { font-size:12px; color:var(--text-3); }
+  .tl-meta.err { color:var(--red); font-weight:700; }
+  .tl-lock { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .tl-lock input[type=password] { flex:1 1 240px; min-height:40px; border:1px solid var(--border-2); border-radius:8px; padding:0 12px; font:inherit; font-size:16px; background:#fff; outline:none; min-width:0; }
+  .tl-lock input[type=password]:focus { border-color:#0369a1; box-shadow:0 0 0 3px rgba(3,105,161,.15); }
+  .tl-lock .manage-btn { min-height:40px; padding:8px 16px; }
+  .tl-lock .cgp-err { color:var(--red); font-size:12px; font-weight:700; }
+  .tl-ctrl { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .tl-ctrl input[type=search] { flex:1 1 260px; min-height:40px; border:1px solid var(--border-2); border-radius:8px; padding:0 12px; font:inherit; font-size:16px; background:#fff; min-width:0; }
+  .tl-ctrl select { flex:0 1 180px; min-height:40px; border:1px solid var(--border-2); border-radius:8px; padding:0 8px; font-family:inherit; font-size:14px; font-weight:600; background:#fff; color:var(--text); min-width:0; }
+  .tl-chk { display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--text-2); min-height:40px; cursor:pointer; }
+  .tl-chk input { width:18px; height:18px; }
+  .tl-wrap { max-height:380px; overflow:auto; background:#fff; border:1px solid #bae6fd; border-radius:10px; }
+  .tl-table { width:100%; border-collapse:collapse; font-size:13px; }
+  .tl-table th { position:sticky; top:0; z-index:1; background:#e0f2fe; color:#075985; font-size:12px; font-weight:800; text-align:left; padding:8px 10px; white-space:nowrap; }
+  .tl-table td { padding:7px 10px; border-top:1px solid #e0f2fe; vertical-align:middle; text-align:left; }
+  .tl-table .num { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .tl-table tr.in td { background:#f0fdf4; }
+  .tl-table .nm { font-weight:700; color:var(--text); }
+  .tl-table .sub { display:block; font-size:11.5px; color:var(--text-3); font-weight:500; }
+  .tl-table .warn { color:var(--amber); }
+  .tl-table .tp { display:inline-block; margin-left:4px; font-size:11px; font-weight:700; color:#0369a1; }
+  .tl-table .mg-good { color:#047857; font-weight:700; } .tl-table .mg-warn { color:var(--amber); font-weight:700; } .tl-table .mg-bad { color:var(--red); font-weight:700; }
+  .tl-btn { min-height:36px; min-width:64px; padding:0 12px; border-radius:8px; border:1px solid #0369a1; background:#0369a1; color:#fff; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; }
+  .tl-btn.out { background:#fff; color:#0369a1; }
+  .tl-foot { font-size:12px; color:var(--text-3); margin-top:8px; }
+  @media (max-width:600px) {
+    .tl-table, .tl-table tbody { display:block; }
+    .tl-table thead { display:none; }
+    .tl-table .nm, .tl-table .sub { overflow-wrap:anywhere; }
+    .tl-table tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2px 10px; padding:8px 10px; border-top:1px solid #e0f2fe; }
+    .tl-table td { border:0; padding:0; }
+    .tl-table td.c-nm { grid-column:1 / -1; }
+    .tl-table td.c-sup { grid-column:1 / -1; font-size:12px; color:var(--text-3); }
+    .tl-table td.num { text-align:left; }
+    .tl-table td.num::before { content:attr(data-l) ' '; font-size:11.5px; color:var(--text-3); font-weight:500; }
+    .tl-table td.c-act { grid-column:2; grid-row:3 / span 2; align-self:center; }
   }
 
   /* PROMO / PRICE MANAGEMENT TAB */
@@ -1318,9 +1310,6 @@
     <div class="mode-tab active lease"  id="tabLease"    role="tab" tabindex="0" aria-selected="true"  aria-controls="calcArea" onclick="setMode('lease')"    onkeydown="tabKey(event,'lease')">💳 리스 적용</div>
     <div class="mode-tab discount"      id="tabDiscount" role="tab" tabindex="0" aria-selected="false" aria-controls="calcArea" onclick="setMode('discount')" onkeydown="tabKey(event,'discount')">🏷️ 할인 적용</div>
     <div class="mode-tab roi"           id="tabRoi"      role="tab" tabindex="0" aria-selected="false" aria-controls="roiSection" onclick="setMode('roi')"     onkeydown="tabKey(event,'roi')">📊 ROI 계산</div>
-    <div class="mode-tab catalog"       id="tabCatalog"  role="tab" tabindex="0" aria-selected="false" aria-controls="catalogSection" onclick="setMode('catalog')" onkeydown="tabKey(event,'catalog')">🗂️ 품목 선택</div>
-    <div class="mode-tab manage"        id="tabManage"   role="tab" tabindex="0" aria-selected="false" aria-controls="manageSection" onclick="setMode('manage')" onkeydown="tabKey(event,'manage')">📦 품목 관리</div>
-    <div class="mode-tab promo"         id="tabPromo"    role="tab" tabindex="0" aria-selected="false" aria-controls="promoSection" onclick="setMode('promo')"   onkeydown="tabKey(event,'promo')">💰 가격/프로모션</div>
   </div>
 
   <!-- PARAMS -->
@@ -1405,25 +1394,32 @@
   <!-- PRODUCT SELECTION -->
   <div class="section-label" id="productSectionLabel">
     품목 선택 · 패키지 할인가 입력
-    <span class="hint" tabindex="0" data-tip="품목을 클릭하면 선택됩니다. 카드 하단의 '패키지 할인가'는 원 단위로 입력(콤마 자동)되며, 비워두면 판매가가 사용됩니다.">?</span>
+    <span class="hint" tabindex="0" data-tip="위 툴즈 목록에서 담은 품목이 카드로 나옵니다. 품목을 클릭하면 선택됩니다. 정가가 없는 품목은 패키지 할인가에 금액을 넣으면 계산됩니다. 카드 하단의 '패키지 할인가'는 원 단위로 입력(콤마 자동)되며, 비워두면 판매가가 사용됩니다.">?</span>
   </div>
   <div class="cg-picker" id="catalogPicker">
-    <span class="cgp-label">🗂️ 마진 대시보드 품목</span>
-    <form class="cgp-row" id="cgpLocked" onsubmit="unlockCatalogPicker(event)">
-      <input type="password" id="cgpPw" placeholder="비밀번호를 넣으면 목록에서 골라 담을 수 있어요" autocomplete="current-password" aria-label="품목 목록 비밀번호">
+    <div class="tl-head">
+      <span class="cgp-label">툴즈 MD 품목</span>
+      <span class="tl-meta" id="tlMeta">비밀번호를 넣으면 툴즈에 MD로 등록된 품목의 공급가, 정가 목록이 열립니다</span>
+    </div>
+    <form class="tl-lock" id="tlLock" onsubmit="unlockCatalogPicker(event)">
+      <input type="password" id="cgpPw" placeholder="품목 목록 비밀번호" autocomplete="current-password" aria-label="품목 목록 비밀번호">
       <button type="submit" class="manage-btn import" id="cgpUnlockBtn">열기</button>
       <span class="cgp-err" id="cgpErr" role="alert"></span>
     </form>
-    <div class="cgp-row" id="cgpOpen" style="display:none">
-      <select id="cgpSup" aria-label="공급처 선택" onchange="fillPickerItems()"></select>
-      <select id="cgpItem" aria-label="품목 선택" onchange="updatePickerInfo()"></select>
-      <div class="qty-stepper">
-        <button type="button" class="qty-btn" id="cgpMinus" aria-label="담을 수량 줄이기" disabled>−</button>
-        <input class="qty-input" id="cgpQty" type="text" inputmode="numeric" value="1" aria-label="담을 수량">
-        <button type="button" class="qty-btn" id="cgpPlus" aria-label="담을 수량 늘리기">+</button>
+    <div id="tlOpen" style="display:none">
+      <div class="tl-ctrl">
+        <input type="search" id="tlQ" placeholder="품목명, 공급처 검색 (예: 슈링크, 엔디야그)" autocomplete="off" aria-label="툴즈 품목 검색">
+        <select id="tlType" aria-label="공급처 유형"><option value="">전체 유형</option><option>피부미용</option><option>총판</option><option>비총판</option></select>
+        <select id="tlSup" aria-label="공급처"><option value="">전체 공급처</option></select>
+        <label class="tl-chk"><input type="checkbox" id="tlPriced"> 정가 있는 품목만</label>
       </div>
-      <button type="button" class="manage-btn import" onclick="addPickerItem()">+ 담기</button>
-      <span class="cgp-info" id="cgpInfo"></span>
+      <div class="tl-wrap">
+        <table class="tl-table" aria-label="툴즈 MD 품목 목록">
+          <thead><tr><th>품목명</th><th>공급처</th><th class="num">공급가</th><th class="num">정가</th><th class="num">마진율</th><th></th></tr></thead>
+          <tbody id="tlBody"></tbody>
+        </table>
+      </div>
+      <div class="tl-foot" id="tlFoot"></div>
     </div>
   </div>
   <div class="product-search" id="productSearch" role="search">
@@ -1863,69 +1859,6 @@
   </div>
 
   <!-- ═══ 품목 관리 ═══ -->
-  <!-- ═══ 품목 선택 (마진 대시보드 품목 · 비밀번호로 잠근 catalog.enc.json) ═══ -->
-  <div class="catalog-section" id="catalogSection" role="tabpanel" aria-labelledby="tabCatalog">
-    <div class="cg-lock" id="catalogLock">
-      <h3>🔒 마진 대시보드 품목</h3>
-      <p>MD 마진 대시보드 품목의 툴즈 판매가·공급가 목록입니다(VAT 포함).<br>공급가가 들어 있어 비밀번호를 받은 사람만 열 수 있습니다.</p>
-      <form onsubmit="unlockCatalog(event)">
-        <input type="password" id="catalogPw" placeholder="비밀번호" autocomplete="current-password" aria-label="품목 목록 비밀번호">
-        <button type="submit" class="manage-btn import" id="catalogUnlockBtn">열기</button>
-      </form>
-      <div class="cg-err" id="catalogErr" role="alert"></div>
-    </div>
-    <div id="catalogBody" style="display:none">
-      <div class="manage-bar">
-        <div class="mb-title">품목 선택 · <span class="mb-count" id="catalogCount">0</span>종</div>
-        <div class="mb-search">
-          <input type="search" id="catalogSearch" placeholder="🔍 품목명·공급처 검색" oninput="renderCatalog()" autocomplete="off">
-          <button type="button" class="mb-search-clear" onclick="clearCatalogSearch()" aria-label="검색어 지우기" title="지우기">✕</button>
-        </div>
-        <div class="cg-filters">
-          <select id="catalogType" onchange="renderCatalog()" aria-label="공급처 유형">
-            <option value="">전체 유형</option><option>피부미용</option><option>총판</option><option>비총판</option>
-          </select>
-          <select id="catalogSup" onchange="renderCatalog()" aria-label="공급처"></select>
-          <select id="catalogSort" onchange="renderCatalog()" aria-label="정렬">
-            <option value="sales">매출 큰 순</option><option value="recent">최근 주문 순</option><option value="margin">마진율 높은 순</option><option value="name">이름 순</option>
-          </select>
-        </div>
-      </div>
-      <div class="cg-meta" id="catalogMeta"></div>
-      <div class="bulk-bar" id="catalogBar" style="display:none">
-        <span><b class="bulk-count" id="catalogSelCount">0</b>개 선택됨</span>
-        <div class="bulk-actions">
-          <button class="manage-btn reset"  type="button" onclick="clearCatalogSel()">선택 해제</button>
-          <button class="manage-btn import" type="button" onclick="addCatalogToCalc()">💳 계산기에 담기</button>
-        </div>
-      </div>
-      <div class="manage-table-wrap">
-        <table class="manage-table cg-table" aria-label="마진 대시보드 품목 목록">
-          <thead>
-            <tr>
-              <th style="width:4%;text-align:center">선택</th>
-              <th>품목명</th>
-              <th>공급처</th>
-              <th class="num">판매가<span class="cg-sub">툴즈 · VAT 포함</span></th>
-              <th class="num">공급가<span class="cg-sub">툴즈 · VAT 포함</span></th>
-              <th class="num">마진율</th>
-              <th class="num">판매수량</th>
-              <th class="num">최근 주문</th>
-              <th class="num" style="width:120px">담을 수량</th>
-            </tr>
-          </thead>
-          <tbody id="catalogTbody"></tbody>
-        </table>
-      </div>
-      <div class="manage-note">
-        💡 판매가·공급가는 <b>툴즈 상품 리스트의 현재 값(VAT 포함)</b>입니다. 판매가 = 그 품목 단품 옵션가, 공급가 = 공급처 품목 공급단가. 판매수량·최근 주문은 마진 대시보드(#7233) 기준입니다.<br>
-        ⚠️ 툴즈에 단품 판매가가 없는 품목(상품 미연결·패키지로만 판매)은 <b>최근 주문가</b>를 넣고 금액 아래에 따로 표시했습니다.<br>
-        💳 <b>계산기에 담기</b>를 누르면 품목 리스트에 추가되고(이미 있으면 공급가·판매가 갱신) 리스 적용 탭에서 바로 선택됩니다.<br>
-        🗂️ 카테고리는 품목명으로 자동 분류되며 <b>품목 관리</b> 탭에서 바꿀 수 있습니다.
-      </div>
-    </div>
-  </div>
-
   <div class="manage-section" id="manageSection" role="tabpanel" aria-labelledby="tabManage">
     <div class="manage-bar">
       <div class="mb-title">품목 리스트 · <span class="mb-count" id="manageCount">0</span>종
@@ -2381,11 +2314,8 @@ function setMode(m) {
   const tl = document.getElementById('tabLease');
   const td = document.getElementById('tabDiscount');
   const tr = document.getElementById('tabRoi');
-  const tm = document.getElementById('tabManage');
-  const tp = document.getElementById('tabPromo');
-  const tc = document.getElementById('tabCatalog');
-  const tabs = {lease:tl, discount:td, roi:tr, catalog:tc, manage:tm, promo:tp};
-  ['lease','discount','roi','catalog','manage','promo'].forEach(k => {
+  const tabs = {lease:tl, discount:td, roi:tr};   // 품목 선택, 품목 관리, 가격/프로모션 탭은 2026-12-23 제거
+  ['lease','discount','roi'].forEach(k => {
     tabs[k].className = 'mode-tab ' + k + (m === k ? ' active' : '');
     tabs[k].setAttribute('aria-selected', m === k ? 'true' : 'false');
   });
@@ -2397,9 +2327,7 @@ function setMode(m) {
   const roiMode   = m === 'roi';
   const mgMode    = m === 'manage';
   const promoMode = m === 'promo';
-  const catMode   = m === 'catalog';
   document.getElementById('roiSection').className    = 'roi-section'    + (roiMode   ? ' visible' : '');
-  document.getElementById('catalogSection').className = 'catalog-section' + (catMode ? ' visible' : '');
   document.getElementById('manageSection').className = 'manage-section' + (mgMode    ? ' visible' : '');
   document.getElementById('promoSection').className  = 'promo-section'  + (promoMode ? ' visible' : '');
   document.getElementById('productSectionLabel').style.display = calcMode ? '' : 'none';
@@ -2414,12 +2342,11 @@ function setMode(m) {
   if (roiMode)         { updateRoi(); }
   else if (mgMode)     { renderManageTable(); }
   else if (promoMode)  { renderPromoTable(); }
-  else if (catMode)    { openCatalog(); }
   else                 { renderGrid(); update(); }
 }
 
 function tabKey(e, current) {
-  const order = ['lease','discount','roi','catalog','manage','promo'];
+  const order = ['lease','discount','roi'];
   const idx = order.indexOf(current);
   if (e.key === 'ArrowRight') { e.preventDefault(); setMode(order[(idx+1)%order.length]); document.getElementById('tab'+cap(order[(idx+1)%order.length])).focus(); }
   else if (e.key === 'ArrowLeft') { e.preventDefault(); setMode(order[(idx-1+order.length)%order.length]); document.getElementById('tab'+cap(order[(idx-1+order.length)%order.length])).focus(); }
@@ -3496,15 +3423,135 @@ async function downloadTemplate() {
   toast('업로드 양식이 다운로드되었습니다', 'success');
 }
 
-// ── 품목 선택 탭 (마진 대시보드 품목 · 비밀번호로 잠근 catalog.enc.json) ─────
-// catalog.enc.json 은 tools/build_catalog.py 로 생성 (Redash #7233 → 품목별 1대 단가, VAT 포함)
+// ── 툴즈 MD 품목 목록 (리스, 할인 화면 위 표) ─────────────────────────
+// 목록 = 툴즈에 MD로 등록된 품목의 공급가, 정가(모두 VAT 포함). MD-Workspace/scripts/md_items_sync.py 가 매일 만드는
+// md_items.json 을 tools/build_catalog.py 가 비밀번호로 잠가 catalog.enc.json 으로 만든다.
+// 견적 계산기 아티팩트(MD-Workspace 20261223_MD_견적계산기/work/build_calc.py)는 맨 아래 '품목 목록 불러오기'만 구글 드라이브 읽기로 바꿔 쓴다.
 const CATALOG_URL    = 'catalog.enc.json';
 const CATALOG_PW_KEY = 'dseCatalogPw';
+const CATALOG_ID     = 'mg_';   // 계산기 품목 id = 접두어 + 툴즈 품목번호 (이전 목록에서 담은 품목도 그대로 이어짐)
+const CATALOG_NOTE   = '';      // 목록 설명 끝에 붙는 갱신 주기 안내
+const TL_MAXROWS     = 200;
 var CATALOG = null;   // var: 앞쪽 renderGrid()에서 선언 전에 참조될 수 있음
-const catalogSel = new Map();   // 품목 id → 담을 수량
+const TL = { all: [], builtAt: '', err: '' };
 
+function _escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function _tlNum(n) { return n ? Math.round(n).toLocaleString('ko-KR') : ''; }
+
+// md_items.json 형식 {builtAt, cols, items: [[id, name, sup, type, cat, cost, price, src, note], ...]}
+function setCatalogData(o) {
+  if (!o || !Array.isArray(o.items) || !Array.isArray(o.cols)) throw new Error('품목 목록 형식을 읽지 못했습니다');
+  const ix = {}; o.cols.forEach((c, i) => ix[c] = i);
+  TL.all = o.items.map(r => ({
+    id: CATALOG_ID + r[ix.id], name: String(r[ix.name] || ''), sup: String(r[ix.sup] || ''), type: String(r[ix.type] || ''),
+    cat: String(r[ix.cat] || '기타 관리기기'), cost: Number(r[ix.cost]) || 0, price: Number(r[ix.price]) || 0,
+    priceSrc: String(r[ix.src] || ''), note: String(r[ix.note] || '')
+  }));
+  TL.builtAt = String(o.builtAt || ''); TL.err = '';
+  CATALOG = { items: TL.all };
+  const supEl = document.getElementById('tlSup');
+  const sups = [...new Set(TL.all.map(i => i.sup))].sort((a, b) => a.localeCompare(b, 'ko'));
+  const cur = supEl.value;
+  supEl.innerHTML = '<option value="">전체 공급처</option>' + sups.map(s => `<option>${_escHtml(s)}</option>`).join('');
+  if (sups.includes(cur)) supEl.value = cur;
+  syncCatalogPrices();
+  renderTl();
+}
+
+// 이미 담은 품목은 툴즈 공급가, 정가가 바뀌면 따라간다 (직접 넣은 패키지 할인가는 유지)
+function syncCatalogPrices() {
+  const by = new Map(TL.all.map(i => [i.id, i]));
+  let n = 0;
+  PRODUCTS.forEach(p => {
+    const it = by.get(p.id); if (!it) return;
+    if (p.cost !== it.cost || p.price !== it.price || p.name !== it.name) {
+      Object.assign(p, { name: it.name, supplier: it.sup, cost: it.cost, price: it.price }); n++;
+      if (!manualByMode.lease.has(p.id))    promoByMode.lease[p.id]    = leaseSeed(p);
+      if (!manualByMode.discount.has(p.id)) promoByMode.discount[p.id] = discountSeed(p);
+    }
+  });
+  if (n) { saveProducts(); if (MODE === 'roi') updateRoi(); else { renderGrid(); update(); } }
+}
+
+function _tlMarginCls(m) { return m == null ? '' : m >= 0.30 ? 'mg-good' : m >= 0.10 ? 'mg-warn' : 'mg-bad'; }
+
+function renderTl() {
+  const meta = document.getElementById('tlMeta');
+  const has  = TL.all.length > 0;
+  const lock = document.getElementById('tlLock');
+  if (lock) lock.style.display = has ? 'none' : '';
+  document.getElementById('tlOpen').style.display = has ? '' : 'none';
+  meta.classList.toggle('err', !!TL.err);
+  if (!has) { if (TL.err) meta.textContent = TL.err; return; }
+  const d = TL.builtAt;
+  meta.textContent = `${TL.all.length.toLocaleString('ko-KR')}개, ${+d.slice(5,7)}/${+d.slice(8,10)} ${d.slice(11)} 툴즈 기준. 공급가, 정가 모두 VAT 포함(VAT 제외는 ÷1.1)` + CATALOG_NOTE +
+    (TL.err ? '. 새로 읽지 못해 이전 목록을 보여 줍니다' : '');
+  const q = document.getElementById('tlQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const type = document.getElementById('tlType').value, sup = document.getElementById('tlSup').value, priced = document.getElementById('tlPriced').checked;
+  const inCalc = new Set(PRODUCTS.map(p => p.id));
+  const list = TL.all.filter(i => (!type || i.type === type) && (!sup || i.sup === sup) && (!priced || i.price > 0) &&
+    (!q.length || q.every(w => (i.name + ' ' + i.sup).toLowerCase().includes(w))));
+  const show = list.slice(0, TL_MAXROWS);
+  document.getElementById('tlBody').innerHTML = show.length ? show.map(i => {
+    const m = i.cost > 0 && i.price > 0 ? (i.price - i.cost) / i.price : null;
+    const inc = inCalc.has(i.id);
+    const src = i.priceSrc && i.priceSrc !== '표준판매가' ? `<span class="sub">${_escHtml(i.priceSrc === '판매가' ? '상품 판매가' : i.priceSrc)}</span>` : '';
+    return `<tr data-id="${_escHtml(i.id)}"${inc ? ' class="in"' : ''}>
+      <td class="c-nm"><span class="nm">${_escHtml(i.name)}</span>${i.note ? `<span class="sub warn">${_escHtml(i.note)}</span>` : ''}</td>
+      <td class="c-sup">${_escHtml(i.sup)}<span class="tp">${_escHtml(i.type)}</span></td>
+      <td class="num" data-l="공급가">${i.cost ? _tlNum(i.cost) : '<span class="sub">없음</span>'}</td>
+      <td class="num" data-l="정가">${i.price ? _tlNum(i.price) + src : '<span class="sub">없음</span>'}</td>
+      <td class="num ${_tlMarginCls(m)}" data-l="마진율">${m == null ? '-' : (m * 100).toFixed(1) + '%'}</td>
+      <td class="c-act"><button type="button" class="tl-btn${inc ? ' out' : ''}" data-act="${inc ? 'del' : 'add'}" aria-label="${_escHtml(i.name)} ${inc ? '빼기' : '담기'}">${inc ? '빼기' : '담기'}</button></td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="6" style="padding:18px;text-align:center;color:var(--text-3)">조건에 맞는 품목이 없습니다</td></tr>';
+  const nIn = PRODUCTS.filter(p => p.id.startsWith(CATALOG_ID)).length;
+  document.getElementById('tlFoot').textContent =
+    (list.length > TL_MAXROWS ? `${list.length.toLocaleString('ko-KR')}개 중 ${TL_MAXROWS}개만 보입니다. 검색어나 공급처로 좁혀 주세요. ` : `${list.length.toLocaleString('ko-KR')}개. `) +
+    (nIn ? `담은 품목 ${nIn}개는 아래 카드에 있습니다.` : '담기를 누르면 아래에 카드가 생기고 바로 선택됩니다. 정가 없는 품목은 카드의 패키지 할인가에 금액을 넣어 주세요.');
+}
+// renderGrid()가 부른다: 담기/빼기 표시를 카드와 맞춘다
+function fillPickerItems() { if (TL.all.length) renderTl(); }
+
+// 목록 품목 하나를 계산기 품목으로 등록(이미 있으면 공급가, 정가, 수량 갱신)하고 선택. 갱신이면 true
+function putCatalogItem(it, qty) {
+  let p = PRODUCTS.find(x => x.id === it.id);
+  const existed = !!p;
+  if (p) {
+    Object.assign(p, { name: it.name, supplier: it.sup, cost: it.cost, price: it.price, qty });
+  } else {
+    p = _normalizeProduct({ id: it.id, name: it.name, category: it.cat, supplier: it.sup, cost: it.cost, price: it.price, qty });
+    PRODUCTS.push(p);
+  }
+  if (!manualByMode.lease.has(p.id))    promoByMode.lease[p.id]    = leaseSeed(p);
+  if (!manualByMode.discount.has(p.id)) promoByMode.discount[p.id] = discountSeed(p);
+  selected.add(p.id);
+  return existed;
+}
+
+(function bindTl() {
+  document.getElementById('tlBody').addEventListener('click', e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const id = b.closest('tr').dataset.id, it = TL.all.find(x => x.id === id); if (!it) return;
+    if (b.dataset.act === 'add') {
+      putCatalogItem(it, 1); saveProducts();
+      toast(`담았습니다: ${it.name}`, 'success');
+    } else {
+      const i = PRODUCTS.findIndex(p => p.id === id); if (i >= 0) PRODUCTS.splice(i, 1);
+      selected.delete(id); manualByMode.lease.delete(id); manualByMode.discount.delete(id);
+      delete promoByMode.lease[id]; delete promoByMode.discount[id];
+      saveProducts();
+      toast(`뺐습니다: ${it.name}`, 'info');
+    }
+    if (MODE === 'roi') { renderTl(); updateRoi(); } else { renderGrid(); update(); }
+  });
+  let qT = null;
+  document.getElementById('tlQ').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(renderTl, 120); });
+  ['tlType', 'tlSup', 'tlPriced'].forEach(id => document.getElementById(id).addEventListener('change', renderTl));
+})();
+
+// ── 품목 목록 불러오기: 비밀번호 -> catalog.enc.json ──
 function _b64bytes(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
-function _escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 async function decryptCatalog(pw) {
   if (!window.crypto || !crypto.subtle) throw new Error('이 브라우저에서는 열 수 없습니다 (https 주소로 접속해 주세요)');
   const res = await fetch(CATALOG_URL + '?t=' + Date.now(), { cache: 'no-store' });
@@ -3514,7 +3561,7 @@ async function decryptCatalog(pw) {
   let key    = await crypto.subtle.deriveKey(
     { name:'PBKDF2', salt:_b64bytes(box.salt), iterations:box.iter, hash:'SHA-256' },
     base, { name:'AES-GCM', length:256 }, false, ['decrypt']);
-  // v2: 목록은 데이터 키 하나로 잠그고, 그 키를 열람자 비밀번호마다 따로 잠가 둠 → 맞는 칸을 찾아 데이터 키를 꺼냄
+  // v2: 목록은 데이터 키 하나로 잠그고, 그 키를 열람자 비밀번호마다 따로 잠가 둠 -> 맞는 칸을 찾아 데이터 키를 꺼냄
   if (box.v >= 2) {
     let dk = null;
     for (const k of box.keys || []) {
@@ -3529,36 +3576,22 @@ async function decryptCatalog(pw) {
   catch (_) { throw new Error('비밀번호가 맞지 않습니다'); }
   return JSON.parse(new TextDecoder().decode(plain));
 }
-function _showCatalog() {
-  document.getElementById('catalogLock').style.display = CATALOG ? 'none' : '';
-  document.getElementById('catalogBody').style.display = CATALOG ? '' : 'none';
-  if (CATALOG) renderCatalog();
-}
-// 품목 선택 탭과 리스·할인 화면 드롭다운이 같은 목록·비밀번호를 쓴다
 async function loadCatalog(pw) {
-  CATALOG = await decryptCatalog(pw);
+  setCatalogData(await decryptCatalog(pw));
   try { sessionStorage.setItem(CATALOG_PW_KEY, pw); } catch(_) {}
-  initCatalogFilters();
-  initCatalogPicker();
-  _showCatalog();
 }
 async function restoreCatalogSession() {
-  if (CATALOG) return;
   let saved = null;
   try { saved = sessionStorage.getItem(CATALOG_PW_KEY); } catch(_) {}
   if (!saved) return;
   try { await loadCatalog(saved); }
   catch(_) { try { sessionStorage.removeItem(CATALOG_PW_KEY); } catch(_) {} }
 }
-async function openCatalog() {
-  await restoreCatalogSession();
-  _showCatalog();
-  if (!CATALOG) setTimeout(() => document.getElementById('catalogPw').focus(), 0);
-}
-async function _unlockWith(pwId, btnId, errId) {
-  const pwEl = document.getElementById(pwId);
-  const btn  = document.getElementById(btnId);
-  const err  = document.getElementById(errId);
+async function unlockCatalogPicker(e) {
+  e.preventDefault();
+  const pwEl = document.getElementById('cgpPw');
+  const btn  = document.getElementById('cgpUnlockBtn');
+  const err  = document.getElementById('cgpErr');
   const pw   = pwEl.value.trim();
   if (!pw) return;
   btn.disabled = true;
@@ -3574,208 +3607,8 @@ async function _unlockWith(pwId, btnId, errId) {
     btn.textContent = '열기';
   }
 }
-function unlockCatalog(e)       { e.preventDefault(); _unlockWith('catalogPw', 'catalogUnlockBtn', 'catalogErr'); }
-function unlockCatalogPicker(e) { e.preventDefault(); _unlockWith('cgpPw', 'cgpUnlockBtn', 'cgpErr'); }
-function initCatalogFilters() {
-  const sups = [...new Set(CATALOG.items.map(it => it.sup))].sort((a, b) => a.localeCompare(b, 'ko'));
-  document.getElementById('catalogSup').innerHTML =
-    '<option value="">전체 공급처</option>' + sups.map(s => `<option>${_escHtml(s)}</option>`).join('');
-  const day = s => s ? new Date(s).toLocaleDateString('ko-KR', { timeZone:'Asia/Seoul' }) : '—';
-  document.getElementById('catalogMeta').textContent = CATALOG.prices_at
-    ? `판매가·공급가: 툴즈 상품 리스트 ${day(CATALOG.prices_at)} 기준 (VAT 포함) · 품목·판매수량: Redash #7233 ${day(CATALOG.retrieved_at)} 기준`
-    : `데이터: Redash #7233 (MD 스쿼드 매출 내역) · ${day(CATALOG.retrieved_at)} 기준 · 판매가·공급가 모두 VAT 포함 · 1대 단가 = 최근 주문일 기준`;
-}
-// 툴즈 판매가가 아닌 금액(최근 주문가 등)·확인이 필요한 금액은 금액 아래에 작게 표시
-function catalogSrcTag(src, note, plain) {
-  const warn = src && !src.startsWith('툴즈');
-  const txt  = !src || src === '툴즈 판매가' || src === '툴즈 공급가' ? '' : src.replace(/^툴즈 판매가\((.+)\)$/, '$1');
-  if (!txt && !note) return '';
-  return `<span class="cg-sub${warn || note ? ' cg-warn' : ''}"${note ? ` title="${_escHtml(note)}"` : ''}>${_escHtml(txt || '확인 필요')}${note && txt ? ' ⚠️' : ''}</span>`;
-}
-function catalogMargin(it) { return it.cost > 0 && it.price > 0 ? (it.price - it.cost) / it.price : null; }
-function catalogMarginCls(m) { return m == null ? '' : m >= 0.30 ? 'cg-m-good' : m >= 0.10 ? 'cg-m-warn' : 'cg-m-bad'; }
-function clearCatalogSearch() { document.getElementById('catalogSearch').value = ''; renderCatalog(); }
-function renderCatalog() {
-  if (!CATALOG) return;
-  const q    = (document.getElementById('catalogSearch').value || '').trim().toLowerCase();
-  const type = document.getElementById('catalogType').value;
-  const sup  = document.getElementById('catalogSup').value;
-  const sort = document.getElementById('catalogSort').value;
-  const inCalc = new Set(PRODUCTS.map(p => p.id));
-  const list = CATALOG.items.filter(it =>
-    (!type || it.type === type) && (!sup || it.sup === sup) &&
-    (!q || (it.name + ' ' + it.sup).toLowerCase().includes(q)));
-  // 'sales' = 파일 순서 (매출 큰 순)
-  if (sort === 'recent')      list.sort((a, b) => b.last.localeCompare(a.last));
-  else if (sort === 'name')   list.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-  else if (sort === 'margin') list.sort((a, b) => (catalogMargin(b) ?? -9) - (catalogMargin(a) ?? -9));
-  document.getElementById('catalogCount').textContent = list.length;
-  document.getElementById('catalogTbody').innerHTML = list.length ? list.map(it => {
-    const m   = catalogMargin(it);
-    const sel = catalogSel.has(it.id);
-    const qty = catalogSel.get(it.id) || 1;
-    const typeCls = it.type === '피부미용' ? 'skin' : it.type === '총판' ? 'total' : '';
-    const nm  = _escHtml(it.name);
-    return `<tr data-id="${_escHtml(it.id)}"${sel ? ' class="sel"' : ''}>
-      <td class="check-cell"><input type="checkbox" class="cg-check"${sel ? ' checked' : ''} aria-label="${nm} 선택"></td>
-      <td class="cg-name-cell"><span class="cg-name">${nm}</span>${inCalc.has(it.id) ? '<span class="cg-in">계산기에 있음</span>' : ''}<span class="cg-sub">${_escHtml(it.cat)}</span></td>
-      <td style="white-space:nowrap">${_escHtml(it.sup)}<span class="cg-type ${typeCls}">${_escHtml(it.type)}</span></td>
-      <td class="num">${fmt(it.price)}${catalogSrcTag(it.priceSrc, it.note)}</td>
-      <td class="num">${it.cost > 0 ? `${fmt(it.cost)}${catalogSrcTag(it.costSrc, '')}` : '<span class="cg-sub">공급가 없음</span>'}</td>
-      <td class="num ${catalogMarginCls(m)}">${m == null ? '—' : (m * 100).toFixed(1) + '%'}</td>
-      <td class="num">${it.qty.toLocaleString('ko-KR')}</td>
-      <td class="num">${it.last}</td>
-      <td class="num"><div class="qty-stepper">
-        <button type="button" class="qty-btn" data-d="-1" aria-label="${nm} 수량 줄이기"${qty <= 1 ? ' disabled' : ''}>−</button>
-        <input class="qty-input" type="text" inputmode="numeric" value="${qty}" aria-label="${nm} 담을 수량">
-        <button type="button" class="qty-btn" data-d="1" aria-label="${nm} 수량 늘리기">+</button>
-      </div></td>
-    </tr>`;
-  }).join('') : '<tr><td class="empty-td" colspan="9">조건에 맞는 품목이 없습니다</td></tr>';
-  updateCatalogBar();
-}
-function updateCatalogBar() {
-  const n = catalogSel.size;
-  document.getElementById('catalogBar').style.display = n ? '' : 'none';
-  document.getElementById('catalogSelCount').textContent = n;
-}
-function setCatalogRow(tr, on, qty) {
-  const id = tr.dataset.id;
-  if (on) catalogSel.set(id, qty || catalogSel.get(id) || parseInt(tr.querySelector('.qty-input').value) || 1);
-  else    catalogSel.delete(id);
-  tr.classList.toggle('sel', on);
-  tr.querySelector('.cg-check').checked = on;
-  updateCatalogBar();
-}
-function setCatalogQty(tr, n, typing) {
-  const q = Math.max(1, Math.min(999, parseInt(n) || 1));
-  setCatalogRow(tr, true, q);   // 수량을 바꾸면 그 품목은 자동 선택
-  if (!typing) tr.querySelector('.qty-input').value = q;
-  tr.querySelector('.qty-btn[data-d="-1"]').disabled = q <= 1;
-}
-function clearCatalogSel() { catalogSel.clear(); renderCatalog(); }
-// 목록 품목 하나를 계산기 품목으로 등록(이미 있으면 공급가·판매가·수량 갱신)하고 선택 — 갱신이면 true
-function putCatalogItem(it, qty) {
-  let p = PRODUCTS.find(x => x.id === it.id);
-  const existed = !!p;
-  if (p) {
-    Object.assign(p, { name: it.name, supplier: it.sup, cost: it.cost, price: it.price, qty });
-  } else {
-    p = _normalizeProduct({ id: it.id, name: it.name, category: it.cat, supplier: it.sup, cost: it.cost, price: it.price, qty });
-    PRODUCTS.push(p);
-  }
-  if (!manualByMode.lease.has(p.id))    promoByMode.lease[p.id]    = leaseSeed(p);
-  if (!manualByMode.discount.has(p.id)) promoByMode.discount[p.id] = discountSeed(p);
-  selected.add(p.id);
-  return existed;
-}
-function addCatalogToCalc() {
-  const picks = CATALOG ? CATALOG.items.filter(it => catalogSel.has(it.id)) : [];
-  if (!picks.length) return;
-  let updated = 0;
-  picks.forEach(it => { if (putCatalogItem(it, catalogSel.get(it.id))) updated++; });
-  saveProducts();
-  catalogSel.clear();
-  setMode('lease');
-  toast(`✓ ${picks.length}개 품목을 계산기에 담았습니다` + (updated ? ` (기존 ${updated}개는 가격 갱신)` : ''), 'success');
-}
-(function bindCatalogTable() {
-  const tbody = document.getElementById('catalogTbody');
-  tbody.addEventListener('click', e => {
-    const tr = e.target.closest('tr[data-id]');
-    if (!tr) return;
-    const btn = e.target.closest('.qty-btn');
-    if (btn) { setCatalogQty(tr, (catalogSel.get(tr.dataset.id) || 1) + parseInt(btn.dataset.d)); return; }
-    if (e.target.closest('.qty-stepper')) return;
-    if (e.target.classList.contains('cg-check')) { setCatalogRow(tr, e.target.checked); return; }
-    setCatalogRow(tr, !catalogSel.has(tr.dataset.id));
-  });
-  tbody.addEventListener('input', e => {
-    if (!e.target.classList.contains('qty-input')) return;
-    const digits = e.target.value.replace(/[^0-9]/g, '');
-    if (e.target.value !== digits) e.target.value = digits;
-    if (digits) setCatalogQty(e.target.closest('tr'), digits, true);
-  });
-  tbody.addEventListener('focusout', e => {
-    if (!e.target.classList.contains('qty-input')) return;
-    const tr = e.target.closest('tr');
-    e.target.value = catalogSel.get(tr.dataset.id) || 1;
-  });
-})();
-
-// 리스·할인 화면 드롭다운: 공급처 → 품목 → 수량 → 담기
-function initCatalogPicker() {
-  document.getElementById('cgpLocked').style.display = 'none';
-  document.getElementById('cgpOpen').style.display = '';
-  const bySup = {};
-  CATALOG.items.forEach(it => { (bySup[it.sup] = bySup[it.sup] || { type: it.type, n: 0 }).n++; });
-  const groups = ['피부미용', '총판', '비총판'].map(t => {
-    const sups = Object.keys(bySup).filter(sp => bySup[sp].type === t).sort((a, b) => a.localeCompare(b, 'ko'));
-    return sups.length
-      ? `<optgroup label="${t}">${sups.map(sp => `<option value="${_escHtml(sp)}">${_escHtml(sp)} (${bySup[sp].n})</option>`).join('')}</optgroup>`
-      : '';
-  }).join('');
-  document.getElementById('cgpSup').innerHTML = `<option value="">전체 공급처 (${CATALOG.items.length})</option>` + groups;
-  fillPickerItems();
-}
-function fillPickerItems() {
-  const supEl  = document.getElementById('cgpSup');
-  const itemEl = document.getElementById('cgpItem');
-  const sup    = supEl.value;
-  const prev   = itemEl.value;
-  const picked = new Set([...selected]);
-  const opt = it => `<option value="${_escHtml(it.id)}">${picked.has(it.id) ? '✓ ' : ''}${_escHtml(it.name)} — ${fmt(it.price)}</option>`;
-  let html;
-  if (sup) {
-    const list = CATALOG.items.filter(it => it.sup === sup);
-    html = `<option value="">품목 선택 (${list.length}개)</option>` + list.map(opt).join('');
-  } else {
-    const sups = [...new Set(CATALOG.items.map(it => it.sup))].sort((a, b) => a.localeCompare(b, 'ko'));
-    html = `<option value="">품목 선택 (${CATALOG.items.length}개)</option>` +
-      sups.map(sp => `<optgroup label="${_escHtml(sp)}">${CATALOG.items.filter(it => it.sup === sp).map(opt).join('')}</optgroup>`).join('');
-  }
-  itemEl.innerHTML = html;
-  if (prev && CATALOG.items.some(it => it.id === prev && (!sup || it.sup === sup))) itemEl.value = prev;
-  updatePickerInfo();
-}
-function updatePickerInfo() {
-  const id = document.getElementById('cgpItem').value;
-  const it = CATALOG && CATALOG.items.find(x => x.id === id);
-  const m  = it ? catalogMargin(it) : null;
-  document.getElementById('cgpInfo').textContent = it
-    ? `판매가 ${fmt(it.price)}${it.priceSrc && !it.priceSrc.startsWith('툴즈') ? `(${it.priceSrc})` : ''} · 공급가 ${it.cost > 0 ? fmt(it.cost) : '없음'} · 마진 ${m == null ? '—' : (m * 100).toFixed(1) + '%'} · 툴즈 기준·VAT 포함 · 최근 주문 ${it.last}`
-    : '공급처를 고르면 품목 목록이 좁혀집니다. 담은 품목은 아래 ⭐ 선택한 품목에 바로 추가됩니다.';
-}
-function setPickerQty(n) {
-  const q = Math.max(1, Math.min(999, parseInt(n) || 1));
-  document.getElementById('cgpQty').value = q;
-  document.getElementById('cgpMinus').disabled = q <= 1;
-  return q;
-}
-function addPickerItem() {
-  const it = CATALOG && CATALOG.items.find(x => x.id === document.getElementById('cgpItem').value);
-  if (!it) { toast('담을 품목을 골라 주세요', 'error'); return; }
-  const qty = setPickerQty(document.getElementById('cgpQty').value);
-  const updated = putCatalogItem(it, qty);
-  saveProducts();
-  renderGrid();
-  update();
-  setPickerQty(1);
-  toast(`✓ ${it.name} ${qty}개를 담았습니다` + (updated ? ' (가격 갱신)' : ''), 'success');
-}
-(function bindCatalogPicker() {
-  const qtyEl = document.getElementById('cgpQty');
-  document.getElementById('cgpMinus').addEventListener('click', () => setPickerQty((parseInt(qtyEl.value) || 1) - 1));
-  document.getElementById('cgpPlus').addEventListener('click',  () => setPickerQty((parseInt(qtyEl.value) || 1) + 1));
-  qtyEl.addEventListener('input', () => {
-    const digits = qtyEl.value.replace(/[^0-9]/g, '');
-    if (qtyEl.value !== digits) qtyEl.value = digits;
-    document.getElementById('cgpMinus').disabled = (parseInt(digits) || 1) <= 1;
-  });
-  qtyEl.addEventListener('blur', () => setPickerQty(qtyEl.value));
-  qtyEl.addEventListener('focus', () => qtyEl.select());
-})();
 restoreCatalogSession();   // 같은 탭에서 이미 비밀번호를 넣었으면 바로 열림
+// ── 품목 목록 불러오기 끝 ──
 
 // ── 가격/프로모션 관리 탭 ─────────────────────────────────────────────
 let PROMO_INPUT_MODE = 'amount'; // 'amount' | 'rate' | 'discount'
